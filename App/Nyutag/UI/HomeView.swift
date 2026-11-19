@@ -549,10 +549,12 @@ struct ChatRow: View {
     static func time(_ ms: Int, words: Words) -> String {
         let date = Date(timeIntervalSince1970: TimeInterval(ms) / 1000)
         let calendar = Calendar.current
-        if calendar.isDateInToday(date) { return date.formatted(date: .omitted, time: .shortened) }
+        // Язык приложения, а не региона телефона: иначе в русском списке «8:39 AM», а в чате «08:39».
+        let locale = (words.lang ?? .ru).locale
+        if calendar.isDateInToday(date) { return date.formatted(.dateTime.hour().minute().locale(locale)) }
         if calendar.isDateInYesterday(date) { return words(.yesterday) }
         if let days = calendar.dateComponents([.day], from: date, to: .now).day, days < 7 {
-            return date.formatted(.dateTime.weekday(.abbreviated))
+            return date.formatted(.dateTime.weekday(.abbreviated).locale(locale))
         }
         let day = calendar.dateComponents([.day, .month], from: date)
         return String(format: "%02d.%02d", day.day ?? 0, day.month ?? 0)

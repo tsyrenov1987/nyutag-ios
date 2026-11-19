@@ -62,7 +62,7 @@ struct StickerPicker: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     soyombo
-                    section(title: mine?.name ?? words(.stickerMine), stickers: mine?.stickers ?? [], own: true)
+                    section(title: words(.stickerMine), stickers: mine?.stickers ?? [], own: true)
                     ForEach(packs, id: \.name) { pack in
                         section(title: pack.name, stickers: pack.stickers, own: false)
                     }
