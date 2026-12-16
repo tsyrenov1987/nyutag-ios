@@ -45,6 +45,8 @@ final class AppSession {
     private(set) var layout = ChatLayout()
     /// Код из открытой ссылки-приглашения: экран входа откроет с ним регистрацию.
     var pendingInvite: String?
+    /// Итог привязки кода по ссылке-приглашению у вошедшего: текст для окна.
+    var inviteClaimNote: String?
     /// Вкладка, которую просит открыть ссылка (nyutag://calendar из виджета).
     var requestedTab: Int?
     /// Открыть сообщество по ссылке, когда вкладка «Сообщества» появится.
@@ -900,6 +902,25 @@ final class AppSession {
     func hasPhone() async -> Bool? {
         guard let account else { return nil }
         return try? await NyutagService(client: account.client).hasPhone()
+    }
+
+    /// 16.12: ссылка-приглашение у вошедшего раньше молча пропадала. Теперь код засчитывается пригласившему.
+    func claimInvite(_ code: String, words: Words) async {
+        guard let account else { return }
+        do {
+            _ = try await NyutagService(client: account.client).claimInvite(code)
+            inviteClaimNote = words(.claimDone, code)
+        } catch {
+            let phrase: Phrase = switch error.errcode {
+            case "NYUTAG_ALREADY_INVITED": .claimAlready
+            case "NYUTAG_CLAIM_TOO_LATE": .claimTooLate
+            case "NYUTAG_OWN_CODE": .claimOwn
+            case "NYUTAG_UNKNOWN_CODE", "NYUTAG_BAD_CODE", "NYUTAG_CODE_USED", "NYUTAG_CODE_EXPIRED",
+                 "NYUTAG_INVITER_LATER": .claimBad
+            default: .claimFailed
+            }
+            inviteClaimNote = words(phrase)
+        }
     }
 
     func setPhone(_ phone: String) async -> Bool {

@@ -30,6 +30,10 @@ struct ContentView: View {
         .animation(.smooth, value: session.rulesAccepted)
         .animation(.smooth, value: words.lang)
         .onOpenURL(perform: open)
+        .alert(session.inviteClaimNote ?? "", isPresented: Binding(get: { session.inviteClaimNote != nil },
+                                                                     set: { if !$0 { session.inviteClaimNote = nil } })) {
+            Button(words(.done)) { session.inviteClaimNote = nil }
+        }
         .task {
             await session.launch()
             #if DEBUG
@@ -39,8 +43,10 @@ struct ContentView: View {
     }
 
     private func open(_ url: URL) {
-        // Ссылка-приглашение: без входа — сразу в регистрацию с кодом; вошедшему она не нужна.
-        if let code = InviteCode.code(fromLink: url), session.phase != .signedIn { session.pendingInvite = code }
+        // Ссылка-приглашение: без входа — сразу в регистрацию с кодом; вошедшему — привязка кода к пригласившему.
+        if let code = InviteCode.code(fromLink: url) {
+            if session.phase == .signedIn { Task { await session.claimInvite(code, words: words) } } else { session.pendingInvite = code }
+        }
         // Виджет «Зурхай» открывает вкладку «Календарь».
         if url.scheme == "nyutag", url.host == "calendar" { session.requestedTab = 3 }
         // Ссылка на сообщество со страницы nyutag.chat/c/: вкладка «Сообщества», его карточка.

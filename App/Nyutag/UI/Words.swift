@@ -128,6 +128,8 @@ extension Phrase {
     static let newPassword = Phrase(bxr: "Нюуса үгэ, 8 тэмдэгһээ дээшэ", ru: "Пароль, от 8 знаков",
                                     en: "Password, 8+ characters")
     static let inviteCode = Phrase(bxr: "Урилгын код", ru: "Код приглашения", en: "Invite code")
+    static let inviteCodeOptional = Phrase(bxr: "Урилгын код (уриһан һаа)", ru: "Код приглашения (если позвали)",
+                                           en: "Invite code (if someone invited you)")
     static let nickLabel = Phrase(bxr: "Нютаг дахи хаяг", ru: "Адрес в Нютаге", en: "Your Nyutag address")
     static let nickTaken = Phrase(bxr: "Энэ хаяг эзэлэгдэһэн", ru: "Этот адрес занят", en: "This address is taken")
     static let nickRules = Phrase(bxr: "Латин үсэг, тоо болон . _ -", ru: "Латиница, цифры и . _ -",
@@ -156,6 +158,16 @@ extension Phrase {
     static let badEmail = Phrase(bxr: "E-mail хаягаа шалгагты", ru: "Проверьте адрес почты", en: "Check the email address")
     static let weakPassword = Phrase(bxr: "Нюуса үгэ 8 тэмдэгһээ богони", ru: "Пароль короче 8 знаков",
                                      en: "The password is shorter than 8 characters")
+    static let claimDone = Phrase(bxr: "Урилгын код {1} тоологдобо", ru: "Код приглашения {1} засчитан",
+                                  en: "Invite code {1} accepted")
+    static let claimAlready = Phrase(bxr: "Таниие уриһан хүн бүртгэлтэй", ru: "Пригласивший у вас уже записан",
+                                     en: "Your inviter is already recorded")
+    static let claimTooLate = Phrase(bxr: "Бүртхүүлһээр 30 гаран үдэр болоо", ru: "С регистрации прошло больше 30 дней, код уже не засчитать",
+                                     en: "More than 30 days since sign-up, the code can't be added")
+    static let claimOwn = Phrase(bxr: "Энэ таны өөрын код", ru: "Это ваш собственный код", en: "This is your own code")
+    static let claimBad = Phrase(bxr: "Энэ кодые тоолохо болохогүй", ru: "Этот код не подходит", en: "This code can't be used")
+    static let claimFailed = Phrase(bxr: "Код тоолуулжа шадаагүйбди, удаань оролдогты", ru: "Не получилось засчитать код, попробуйте позже",
+                                    en: "Couldn't add the code, try again later")
     static let badInvite = Phrase(bxr: "Урилгын код олдоогүй", ru: "Код приглашения не найден", en: "Invite code not found")
     static let inviteUsed = Phrase(bxr: "Урилгын код хэрэглэгдэһэн али хугацаань дууһаһан",
                                    ru: "Код приглашения уже использован или истёк",

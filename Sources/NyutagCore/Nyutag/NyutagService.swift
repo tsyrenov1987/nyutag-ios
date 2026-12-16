@@ -96,6 +96,11 @@ public struct NyutagService: Sendable {
     }
 
     /// Годен ли код приглашения; возвращает Matrix ID пригласившего, если сервер его сообщает.
+    /// Уже вошедший привязывает код пригласившего (до 30 дней после регистрации); ответ — Matrix ID пригласившего.
+    public func claimInvite(_ code: String) async throws(MatrixError) -> String? {
+        try await call(.post, "invites/claim", body: ["code": .string(code)], authenticated: true)["inviter"]?.string
+    }
+
     public func checkInvite(_ code: String) async throws(MatrixError) -> (valid: Bool, inviter: String?) {
         let json = try await call(.post, "invites/check", body: ["code": .string(code)])
         return (json["valid"]?.bool == true, json["inviter"]?.string)

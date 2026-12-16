@@ -83,6 +83,17 @@ final class SignUpFlow {
     func sendCode(phone typedPhone: String, email: String, invite: String) async throws(Failure) {
         guard await DoorHub.shared.waitUntilUp() else { throw .noNetwork }
         let service = service()
+        // 16.12: поле кода теперь видно всегда и необязательно. Код с ошибкой ловим до письма, а не на последнем шаге.
+        let code = invite.trimmingCharacters(in: .whitespaces)
+        if !needsInvite, !code.isEmpty {
+            do {
+                if try await !service.checkInvite(code).valid { throw Failure.badInvite }
+            } catch let failure as Failure {
+                throw failure
+            } catch {
+                throw Self.failure(error, contact: .email)
+            }
+        }
         do {
             let trimmed = typedPhone.trimmingCharacters(in: .whitespaces)
             phone = trimmed.isEmpty ? nil : try await service.checkPhone(trimmed, inviteCode: invite)

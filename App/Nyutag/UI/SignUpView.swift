@@ -93,23 +93,22 @@ struct SignUpView: View {
             Divider().padding(.leading, 16)
             SecureField(words(.newPassword), text: $password)
                 .textContentType(.newPassword)
-                .submitLabel(flow.needsInvite ? .next : .go)
+                .submitLabel(.next)
                 .focused($field, equals: .password)
-                .onSubmit { if flow.needsInvite { field = .invite } else { submit() } }
+                .onSubmit { field = .invite }
                 .padding(16)
                 .accessibilityIdentifier("signup-password")
-            if flow.needsInvite || !invite.isEmpty {
-                Divider().padding(.leading, 16)
-                TextField(words(.inviteCode), text: $invite)
-                    .textInputAutocapitalization(.characters)
-                    .autocorrectionDisabled()
-                    .font(.system(.body, design: .monospaced))
-                    .submitLabel(.go)
-                    .focused($field, equals: .invite)
-                    .onSubmit(submit)
-                    .padding(16)
-                    .accessibilityIdentifier("signup-invite")
-            }
+            // 16.12: поле видно всегда — жалоба «некуда ввести код» (Нютаг 2 прятал его при открытой регистрации).
+            Divider().padding(.leading, 16)
+            TextField(words(flow.needsInvite ? .inviteCode : .inviteCodeOptional), text: $invite)
+                .textInputAutocapitalization(.characters)
+                .autocorrectionDisabled()
+                .font(.system(.body, design: .monospaced))
+                .submitLabel(.go)
+                .focused($field, equals: .invite)
+                .onSubmit(submit)
+                .padding(16)
+                .accessibilityIdentifier("signup-invite")
         }
         .background(Theme.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
